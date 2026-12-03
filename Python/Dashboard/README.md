@@ -11,4 +11,4 @@ python -m pip install -r Python/Dashboard/requirements.txt
 python -m streamlit run Python/Dashboard/build_dashboard_streamlit.py
 ```
 
-To launch from Jupyter, open [the Streamlit notebook](build_dashboard_streamlit.ipynb) and run its launch cell in the same Python environment. The notebook opens the local Streamlit page in your browser.
+To launch from Jupyter, open [the Streamlit notebook](Socioeconomic%20Factors%20Associated%20with%20Household%20Income%20per%20Capita%20in%20Egypt.ipynb) and run its launch cell in the same Python environment. The notebook opens the published dashboard in your browser.
