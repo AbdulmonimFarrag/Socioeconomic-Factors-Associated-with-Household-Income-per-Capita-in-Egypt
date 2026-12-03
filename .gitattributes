@@ -1,2 +1,2 @@
-# Exclude repository files from GitHub's language statistics.
-* -linguist-detectable
+# Exclude all files from GitHub's language statistics.
+** linguist-vendored -linguist-detectable
