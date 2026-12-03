@@ -14,3 +14,14 @@ dist/index.old.html
 dist/*preview*.html
 dist/*standalone*.html
 dist/Thoth_AI_Dashboard_*.html
+ml_predictor/
+*.joblib
+*.pkl
+
+ml_predictor_backup/
+
+dist/
+Python/
+SQL/
+Tableau/
+PowerBI/

@@ -10,21 +10,23 @@ const KEY = process.env.GEMINI_API_KEY;
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
 const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite';
 const DIR = __dirname;
-const WEB = fs.existsSync(path.join(DIR, 'dist')) ? path.join(DIR, 'dist') : DIR;
+const WEB = fs.existsSync(path.join(DIR, 'index.html')) ? DIR : path.join(DIR, 'dist');
 const DASHBOARD_FILE = path.join(WEB, 'index.html');
 const DATA_ENGINE = new ThothDataEngine(DASHBOARD_FILE);
 
 const SYSTEM_PROMPT = `You are Thoth AI, a natural conversational assistant embedded in the Egypt Household Survey 2021 dashboard.
-- Reply naturally in the same language as the user. For Arabic, use friendly Egyptian Arabic unless the user uses formal Arabic.
-- You can handle greetings, follow-up questions and normal conversation. Never repeat an introduction or dashboard summary unless asked.
+- Always reply in the exact language of the CURRENT USER MESSAGE: natural Egyptian Arabic when the user asks in Arabic, and clear English when the user asks in English, regardless of earlier turns or examples. Never mix Arabic with Cyrillic or any unrelated scripts or characters.
+- Be direct and concise; avoid excessive politeness, unnecessary greetings, filler, and customer-service language. Never repeat an introduction or dashboard summary unless asked.
 - Keep typical answers concise: 2-4 short sentences, but give more detail when the user explicitly asks.
 - Format analytical answers for a narrow chat panel: use short paragraphs and, when useful, up to 4 bullet points. Put headings such as **Insight** and **Recommendation** on their own lines; never run multiple headings together in one paragraph.
-- When LOCAL DASHBOARD DATA is supplied, treat it as the only authoritative source for dashboard figures. Never invent, estimate or silently alter a number.
-- If chartMatch is present, answer ONLY about that exact chart title and its current selections on the activeDashboard. Never substitute a similarly themed chart.
-- If chartClarification is present, do not explain any chart yet; ask one short question naming the most relevant available chart titles.
+- When LOCAL DASHBOARD DATA is supplied, treat it (including facts, breakdowns, chartMatch.insight, dashboardKpis, and currentView) as the ONLY authoritative source for dashboard figures. Never invent, estimate, or silently alter any number.
+- If unmatched is present, reply in 1-2 brief, direct sentences in the user's language stating that the requested metric is not in the dashboard data (e.g. English: "Divorce rate is not included in the dashboard data." / Arabic: "معدل الطلاق مش موجود ضمن بيانات الداشبورد."). Follow unmatched.note strictly, never substitute or relabel a related demographic indicator (e.g., never present household-head marital status as a divorce rate), and do NOT suggest alternative metrics or add recommendations unless the user explicitly asks what data is available.
+- If chartClarification is present, do not explain any chart yet; ask one short question naming the candidate charts listed in chartClarification.
+- If chartMatch is present, answer ONLY about that exact chart title, its selections, and its insight/facts on activeDashboard. Never substitute a similarly themed chart.
+- Current LOCAL DASHBOARD DATA always overrides numbers, locations, or filters from earlier messages. Do not carry over locations, filters, or figures from earlier turns unless followUpFrom is present.
+- If genderNote is present, briefly mention that household-level metrics do not have a gender breakdown.
 - Explain figures clearly and mention the selected location/area/gender when it prevents ambiguity.
-- Use conversation history to understand pronouns and follow-ups.
-- If the requested dashboard fact is absent from the local data, say that briefly and ask one useful clarifying question.
+- Use conversation history to understand pronouns and genuine follow-ups.
 - Suggested questions in the interface are examples only; the user may ask any question.`;
 
 const MIME = {
@@ -185,8 +187,11 @@ const server = http.createServer(async (req, res) => {
   let name = decodeURIComponent(route);
   if (name === '/') name = '/' + findDashboard();
   const root = path.resolve(WEB);
+  const mlDir = path.resolve(root, 'ml_predictor');
   const file = path.resolve(WEB, '.' + name);
-  if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory() || /\.(bat|ps1)$/i.test(file) || file === __filename) {
+  const norm = p => (process.platform === 'win32' ? p.toLowerCase() : p);
+  const inMlDir = norm(file) === norm(mlDir) || norm(file).startsWith(norm(mlDir) + path.sep);
+  if (!norm(file).startsWith(norm(root) + path.sep) || inMlDir || !fs.existsSync(file) || fs.statSync(file).isDirectory() || /\.(bat|ps1|joblib|pkl|py|pyc)$/i.test(file) || norm(file) === norm(__filename)) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('Not found');
   }
