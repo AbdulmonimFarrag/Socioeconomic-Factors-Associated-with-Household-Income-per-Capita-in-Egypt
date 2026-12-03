@@ -187,11 +187,11 @@ const server = http.createServer(async (req, res) => {
   let name = decodeURIComponent(route);
   if (name === '/') name = '/' + findDashboard();
   const root = path.resolve(WEB);
-  const mlDir = path.resolve(root, 'ml_predictor');
+  const privateDirs = ['Python', 'ml_predictor'].map(name => path.resolve(root, name));
   const file = path.resolve(WEB, '.' + name);
   const norm = p => (process.platform === 'win32' ? p.toLowerCase() : p);
-  const inMlDir = norm(file) === norm(mlDir) || norm(file).startsWith(norm(mlDir) + path.sep);
-  if (!norm(file).startsWith(norm(root) + path.sep) || inMlDir || !fs.existsSync(file) || fs.statSync(file).isDirectory() || /\.(bat|ps1|joblib|pkl|py|pyc)$/i.test(file) || norm(file) === norm(__filename)) {
+  const inPrivateDir = privateDirs.some(dir => norm(file) === norm(dir) || norm(file).startsWith(norm(dir) + path.sep));
+  if (!norm(file).startsWith(norm(root) + path.sep) || inPrivateDir || !fs.existsSync(file) || fs.statSync(file).isDirectory() || /\.(bat|ps1|joblib|pkl|py|pyc)$/i.test(file) || norm(file) === norm(__filename)) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     return res.end('Not found');
   }

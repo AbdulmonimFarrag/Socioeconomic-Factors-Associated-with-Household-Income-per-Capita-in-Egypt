@@ -26,5 +26,12 @@
       "source": "/ml/:path*",
       "destination": "https://egypt-household-ml-predictor.onrender.com/ml/:path*"
     }
+  ],
+  "redirects": [
+    {
+      "destination": "/",
+      "source": "/Python/:path*",
+      "permanent": false
+    }
   ]
 }

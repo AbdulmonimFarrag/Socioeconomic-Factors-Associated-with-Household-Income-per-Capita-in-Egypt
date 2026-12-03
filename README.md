@@ -17,8 +17,8 @@ A [Streamlit version](Python/Dashboard/) is also available for running the publi
 | [`Python/`](Python/) | Analysis notebook and dashboard generation sources |
 | [`SQL/`](SQL/) | Data cleaning, analytical schema, queries, and ERD |
 | [`Tableau/`](Tableau/) | Tableau workbook |
-| `api/`, `gemini-server.js`, `thoth-data-engine.js` | Thoth AI endpoints and dashboard data retrieval |
-| [`ml_predictor/`](ml_predictor/) | Flask API, fitted preprocessing pipeline, XGBoost model, and evaluation metrics |
+| [`Python/api/`](Python/api/), `gemini-server.js`, `thoth-data-engine.js` | Thoth AI handlers and dashboard data retrieval. Root `api/` contains the Vercel entry points. |
+| [`Python/ml_predictor/`](Python/ml_predictor/) | Flask API, fitted preprocessing pipeline, XGBoost model, and evaluation metrics |
 
 The public dashboard uses aggregated results. The source survey workbooks are kept outside the repository. Vercel serves the dashboard and Thoth AI, with `GEMINI_API_KEY` configured on the server. Render serves the ML Predictor, which loads the trained model at startup.
 
