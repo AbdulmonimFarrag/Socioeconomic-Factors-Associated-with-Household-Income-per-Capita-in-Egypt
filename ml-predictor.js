@@ -3,7 +3,8 @@
 
   const DEFAULT_API_BASE = 'http://127.0.0.1:5055';
   const STORAGE_KEY = 'ml_api_base_url';
-  const REQUEST_TIMEOUT_MS = 5000;
+  const IS_HOSTED = location.protocol !== 'file:' && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const REQUEST_TIMEOUT_MS = IS_HOSTED ? 90000 : 5000;
 
   const openBtn = document.getElementById('mlOpenBtn');
   const backdrop = document.getElementById('mlBackdrop');
@@ -107,8 +108,7 @@
   }
 
   function resolveApiBase() {
-    const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-    if (location.protocol !== 'file:' && !local) return location.origin;
+    if (IS_HOSTED) return location.origin;
 
     const stored = normalizeBaseUrl(localStorage.getItem(STORAGE_KEY));
     if (stored) return stored;

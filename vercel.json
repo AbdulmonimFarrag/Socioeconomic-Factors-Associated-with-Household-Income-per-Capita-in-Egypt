@@ -20,5 +20,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/ml/:path*",
+      "destination": "https://egypt-household-ml-predictor.onrender.com/ml/:path*"
+    }
   ]
 }
