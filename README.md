@@ -16,6 +16,7 @@ A [Streamlit version](Python/Dashboard/) is also available for running the publi
 | `index.html` | Published dashboard with embedded aggregate survey data |
 | [`Python/`](Python/) | Analysis notebook and dashboard generation sources |
 | [`SQL/`](SQL/) | Data cleaning, analytical schema, queries, and ERD |
+| [`Power BI/`](Power%20BI/) | Power BI report |
 | [`Tableau/`](Tableau/) | Tableau workbook |
 | [`Python/api/`](Python/api/), `gemini-server.js`, `thoth-data-engine.js` | Thoth AI handlers and dashboard data retrieval. Root `api/` contains the Vercel entry points. |
 | [`Python/ml_predictor/`](Python/ml_predictor/) | Flask API, fitted preprocessing pipeline, XGBoost model, and evaluation metrics |

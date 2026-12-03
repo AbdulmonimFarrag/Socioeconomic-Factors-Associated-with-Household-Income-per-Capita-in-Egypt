@@ -11,3 +11,5 @@ This folder contains the complete SQL workflow for the Egypt household socioecon
 5. `ERD Model.mwb` — MySQL Workbench entity-relationship model.
 
 Run the four SQL scripts in the order shown above. Open `ERD Model.mwb` with MySQL Workbench to review the database model.
+
+The [ERD diagram](Erd%20modeling.png) is available as a PNG for quick review.
