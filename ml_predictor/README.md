@@ -1,8 +1,8 @@
 # ML Predictor API (isolated)
-Serves the ORIGINAL fitted tuned-XGBoost pipeline exported from the notebook (`artifacts/preprocessor.joblib` + `artifacts/xgb_classifier.ubj` (split from the original joblib by `split_artifact.py`; original kept in `artifacts/original/`, not loaded at runtime)). Nothing is trained at runtime. Independent of Thoth AI / `gemini-server.js`.
+Serves the fitted XGBoost pipeline using `artifacts/preprocessor.joblib` and `artifacts/xgb_classifier.ubj`. Flask loads the artifacts once at startup.
 
 **Run:** `pip install -r requirements-ml.txt` (pins scikit-learn==1.6.1, xgboost==3.4.1; the artifact will not load on other sklearn versions) then `python app.py` → `http://127.0.0.1:5055` (env `ML_HOST`, `ML_PORT`).
-**Validate:** `python tests/test_api.py` (replays all 2,493 held-out rows through the API). **Metrics:** `python build_metrics.py` regenerates `artifacts/metrics.json` from the original model + X_test/y_test.
+**Evaluate:** See `artifacts/metrics.json` for the held-out evaluation results. Check the running API with `GET /ml/health` and `GET /ml/metrics`.
 
 ## Decision rule (from notebook, threshold 0.30)
 If P(Economically Vulnerable) ≥ 0.30 → Economically Vulnerable; otherwise the more probable of Middle Income / High Income. Probabilities returned are the model's raw `predict_proba`.

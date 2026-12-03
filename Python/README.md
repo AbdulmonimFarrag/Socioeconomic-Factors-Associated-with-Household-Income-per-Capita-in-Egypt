@@ -10,10 +10,10 @@ This folder contains the Python analysis notebook and the source files used to g
 | `build_dashboard.py` | Loads the source workbooks, calculates the aggregated indicators, and generates the production dashboard. |
 | `dashboard_template.html` | Source template containing the dashboard layout, styles, charts, and data placeholders. It is not a second published dashboard. |
 | `requirements.txt` | Python dependencies required to rebuild the dashboard. |
-| `../index.html` | Generated production dashboard kept at the repository root for GitHub Pages. |
+| `../index.html` | Published dashboard entry point served by Vercel. |
 
 ## Live Dashboard
-- [Vercel](https://egypt-household-income-dashboard.vercel.app)
+- [Vercel](https://egypt-household-income-dashboard-ai.vercel.app/)
 
 ## Rebuild the Dashboard
 

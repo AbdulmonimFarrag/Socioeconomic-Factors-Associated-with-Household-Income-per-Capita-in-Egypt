@@ -1,12 +1,3 @@
 # Tableau
 
-This folder is reserved for the Tableau phase of the project.
-
-Planned contents:
-
-- Tableau workbook files
-- Extracts or published-data-source documentation
-- Dashboard screenshots
-- Design notes and KPI definitions
-
-Do not commit raw confidential survey data.
+Open the [Tableau workbook](Socioeconomic%20Factors%20Associated%20with%20Household%20Income%20per%20Capita%20in%20Egypt.twbx) in Tableau Desktop to review the project's Tableau views.
