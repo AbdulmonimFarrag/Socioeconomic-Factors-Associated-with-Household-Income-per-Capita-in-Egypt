@@ -7,6 +7,8 @@ This DEPI project analyzes household income and living conditions using the 2021
 - [Live Dashboard](https://egypt-household-income-dashboard-ai.vercel.app/) — Explore weighted survey indicators, ask Thoth AI about the dashboard, and use the ML Predictor to estimate a household's economic category.
 - [Python Notebook](Python/Socioeconomic%20Factors%20Associated%20with%20Household%20Income%20per%20Capita%20in%20Egypt.ipynb) — Review the data preparation, statistical analysis, and model evaluation.
 
+A [Streamlit version](Python/Dashboard/) is also available for running the published dashboard inside Streamlit.
+
 ## Project files
 
 | Path | Contents |
