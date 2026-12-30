@@ -54,6 +54,6 @@
 | [Tableau](Tableau/) | Download the Tableau workbook. |
 | [Infography](Infography/Infography.png) | View the project infographic. |
 | [Final presentation](Presentation/Socioeconomic%20Factors%20Associated%20with%20Household%20Income%20per%20Capita%20in%20Egypt.pptx) | Download the PowerPoint presentation. |
-| [Final project videos]([https://drive.google.com/file/d/1ulgDh01XeLHAlT97LS0tRqrT0tw5OYF1/view?usp=sharing](https://drive.google.com/drive/folders/1ITRonlR4SQXJOSdqsXYPMOh5jyTmqMrF?usp=drive_link)) | Watch the final project videos on Google Drive. |
+| [Final project videos]([https://drive.google.com/drive/folders/1ITRonlR4SQXJOSdqsXYPMOh5jyTmqMrF?usp=drive_link](https://drive.google.com/drive/folders/1ITRonlR4SQXJOSdqsXYPMOh5jyTmqMrF?usp=drive_link)) | Watch the final project videos on Google Drive. |
 
 Vercel serves the live dashboard and [Thoth AI handlers](Python/api/). Render serves the [ML Predictor](Python/ml_predictor/), which loads the trained model at startup.
