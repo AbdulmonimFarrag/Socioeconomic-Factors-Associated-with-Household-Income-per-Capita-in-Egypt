@@ -48,7 +48,6 @@
 | --- | --- |
 | [Live Dashboard](https://egypt-household-income-dashboard-ai.vercel.app/) | Explore the indicators, ask Thoth AI, and try the ML Predictor. |
 | [Python analysis notebook](Python/Socioeconomic%20Factors%20Associated%20with%20Household%20Income%20per%20Capita%20in%20Egypt.ipynb) | Review data preparation, statistical analysis, and model evaluation. |
-| [Streamlit notebook](Python/Dashboard/Socioeconomic%20Factors%20Associated%20with%20Household%20Income%20per%20Capita%20in%20Egypt.ipynb) | Open the published dashboard from the Streamlit notebook. |
 | [SQL](SQL/) | Browse the data cleaning scripts, schema, analytical queries, and ERD. |
 | [Power BI](Power%20BI/) | Download the Power BI report. |
 | [Tableau](Tableau/) | Download the Tableau workbook. |
